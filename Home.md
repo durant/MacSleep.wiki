@@ -20,20 +20,20 @@ caffeinate的手册
 用caffeinate来守护这个进程，只要这个进程不退出，系统就不会休眠
 既然是两步，那就写一个脚本来操作好了，我将脚本文件命名为prevent_sleep，放在/usr/local/bin中，内容如下：
 
-#!/bin/sh
-if [[ -n "$1" ]]; then
-    pid=$(ps rax | awk '{print $1, $5}' | grep -i "$1" | cut -d ' ' -f 1)
-    if [[ -n $pid ]]; then
-        caffeinate -s -w "$pid" &
-        echo "Systemp sleep prevented by $1"
-    else
-        echo "Sorry, the $1 could not be found."
-    fi
-else
-    echo "Please enter the name of the program that you want to wait."
-    echo "Example:"
-    echo "  prevent_sleep wget"
-fi
+`#!/bin/sh`
+`if [[ -n "" ]]; then`
+    `pid=$(ps rax | awk '{print , }' | grep -i "" | cut -d ' ' -f 1)`
+    `if [[ -n $pid ]]; then`
+        `caffeinate -s -w "$pid" &`
+        `echo "Systemp sleep prevented by "`
+    `else`
+        `echo "Sorry, the  could not be found."`
+    `fi`
+`else`
+    `echo "Please enter the name of the program that you want to wait."`
+    `echo "Example:"`
+    `echo "  prevent_sleep wget"`
+`fi`
 脚本首选检查有没有参数（需要监控的程序名称），没有的话就提示信息；有的话，就在当前系统中查找这个进程的PID，并将PID传递给caffeinate，然后caffeinate就在后台默默运行，只要被监控的程序不退出，caffeinate就不会退出。
 
 三
